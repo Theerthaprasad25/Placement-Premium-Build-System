@@ -1,11 +1,13 @@
-import { Outlet, NavLink } from 'react-router-dom'
-import { LayoutDashboard, Code2, ClipboardCheck, BookOpen, User, History } from 'lucide-react'
+import { Outlet, NavLink, Link } from 'react-router-dom'
+import { LayoutDashboard, Code2, ClipboardCheck, BookOpen, User, History, FileText, Bell, ArrowLeft } from 'lucide-react'
 
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/dashboard/practice', icon: Code2, label: 'Practice' },
   { to: '/dashboard/assessments', icon: ClipboardCheck, label: 'Assessments' },
   { to: '/dashboard/resources', icon: BookOpen, label: 'Resources' },
+  { to: '/resume/builder', icon: FileText, label: 'Resume Builder' },
+  { to: '/jobs', icon: Bell, label: 'Job Notifications' },
   { to: '/dashboard/history', icon: History, label: 'History' },
   { to: '/dashboard/profile', icon: User, label: 'Profile' },
 ]
@@ -40,7 +42,16 @@ export default function DashboardLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         {/* Header */}
         <header className="h-14 px-6 flex items-center justify-between border-b border-gray-200 bg-white">
-          <h1 className="text-lg font-semibold text-gray-900">Placement Prep</h1>
+          <div className="flex items-center gap-4">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Ace Your Placement
+            </Link>
+            <h1 className="text-lg font-semibold text-gray-900">Placement Prep</h1>
+          </div>
           <div className="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center">
             <User className="w-5 h-5 text-primary" />
           </div>

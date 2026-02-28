@@ -4,3 +4,10 @@
   --color-primary: hsl(245, 58%, 51%);
   --color-primary-hover: hsl(245, 58%, 45%);
 }
+
+/* Ensure primary button text is always visible (no overlap from bg) */
+button[class~="bg-primary"],
+a[class~="bg-primary"],
+[class~="bg-primary"].text-white {
+  color: #ffffff !important;
+}

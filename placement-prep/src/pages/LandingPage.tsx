@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Code2, Video, BarChart3 } from 'lucide-react'
+import { Code2, Video, BarChart3, FileText, Bell } from 'lucide-react'
 
 export default function LandingPage() {
   return (
@@ -12,12 +12,28 @@ export default function LandingPage() {
         <p className="text-xl text-gray-600 mb-8 max-w-xl">
           Practice, assess, and prepare for your dream job
         </p>
-        <Link
-          to="/dashboard"
-          className="inline-flex items-center px-8 py-3 rounded-lg font-medium text-white bg-primary hover:bg-primary-hover transition-colors"
-        >
-          Get Started
-        </Link>
+        <div className="flex flex-wrap gap-4 justify-center">
+          <Link
+            to="/dashboard"
+            className="inline-flex items-center px-8 py-3 rounded-lg font-medium text-white bg-primary hover:bg-primary-hover transition-colors"
+          >
+            Get Started
+          </Link>
+          <Link
+            to="/resume/builder"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-lg font-medium border-2 border-primary text-primary hover:bg-primary/5 transition-colors"
+          >
+            <FileText className="w-5 h-5" />
+            Resume Builder
+          </Link>
+          <Link
+            to="/jobs"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-lg font-medium border-2 border-primary text-primary hover:bg-primary/5 transition-colors"
+          >
+            <Bell className="w-5 h-5" />
+            Job Notifications
+          </Link>
+        </div>
       </section>
 
       {/* Features */}
@@ -43,6 +59,25 @@ export default function LandingPage() {
             </div>
             <h3 className="text-lg font-semibold text-gray-900 mb-2">Track Progress</h3>
             <p className="text-gray-600">Monitor your growth with detailed analytics and insights.</p>
+          </div>
+          <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 md:col-span-3">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <FileText className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900">ATS Resume Builder</h3>
+                  <p className="text-gray-600">Create ATS-friendly resumes with live preview, templates, and scoring.</p>
+                </div>
+              </div>
+              <Link
+                to="/resume/builder"
+                className="inline-flex items-center gap-2 px-6 py-2 rounded-lg font-medium border-2 border-primary text-primary hover:bg-primary/5 transition-colors"
+              >
+                Build Resume
+              </Link>
+            </div>
           </div>
         </div>
       </section>

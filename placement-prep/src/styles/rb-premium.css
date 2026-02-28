@@ -1,0 +1,262 @@
+/**
+ * AI Resume Builder — Premium Layout (KodNest design system)
+ * Scoped to .rb-layout
+ */
+
+.rb-layout {
+  --rb-bg: #F7F6F3;
+  --rb-text: #111111;
+  --rb-accent: #8B0000;
+  --rb-success: #5A6B5A;
+  --rb-warning: #8B7942;
+  --rb-border: rgba(17, 17, 17, 0.12);
+  --rb-muted: rgba(17, 17, 17, 0.6);
+  --rb-space-1: 8px;
+  --rb-space-2: 16px;
+  --rb-space-3: 24px;
+  --rb-space-4: 40px;
+  --rb-radius: 4px;
+  --rb-font-heading: "Source Serif 4", Georgia, serif;
+  --rb-font-body: "Source Sans 3", system-ui, sans-serif;
+}
+
+.rb-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--rb-bg);
+  font-family: var(--rb-font-body);
+  color: var(--rb-text);
+}
+
+.rb-topbar {
+  height: 56px;
+  padding: 0 var(--rb-space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rb-border);
+  background: var(--rb-bg);
+  flex-shrink: 0;
+}
+
+.rb-topbar__project {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--rb-text);
+}
+
+.rb-topbar__progress {
+  font-size: 0.875rem;
+  color: var(--rb-muted);
+}
+
+.rb-topbar__status {
+  font-size: 0.875rem;
+  padding: var(--rb-space-1) var(--rb-space-2);
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius);
+  background: var(--rb-bg);
+  color: var(--rb-text);
+}
+
+.rb-topbar__status--in-progress {
+  border-color: var(--rb-warning);
+  color: var(--rb-warning);
+}
+
+.rb-topbar__status--shipped {
+  border-color: var(--rb-success);
+  color: var(--rb-success);
+}
+
+.rb-context-header {
+  padding: var(--rb-space-4) var(--rb-space-3);
+  border-bottom: 1px solid var(--rb-border);
+  flex-shrink: 0;
+}
+
+.rb-context-header__title {
+  margin: 0 0 var(--rb-space-1);
+  font-family: var(--rb-font-heading);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rb-context-header__subtext {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--rb-muted);
+  line-height: 1.6;
+}
+
+.rb-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.rb-main--full .rb-workspace {
+  width: 100%;
+}
+
+.rb-workspace {
+  width: 70%;
+  padding: var(--rb-space-4) var(--rb-space-3);
+  overflow-y: auto;
+}
+
+.rb-panel {
+  width: 30%;
+  padding: var(--rb-space-3);
+  border-left: 1px solid var(--rb-border);
+  background: var(--rb-bg);
+  overflow-y: auto;
+}
+
+.rb-panel__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--rb-muted);
+  margin-bottom: var(--rb-space-1);
+}
+
+.rb-footer {
+  height: 80px;
+  padding: 0 var(--rb-space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--rb-space-4);
+  border-top: 1px solid var(--rb-border);
+  background: var(--rb-bg);
+  flex-shrink: 0;
+}
+
+.rb-footer__item {
+  display: flex;
+  align-items: center;
+  gap: var(--rb-space-1);
+  font-size: 0.875rem;
+  color: var(--rb-muted);
+}
+
+.rb-footer__item--complete {
+  color: var(--rb-success);
+}
+
+.rb-footer__checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius);
+  background: var(--rb-bg);
+}
+
+.rb-footer__checkbox--checked {
+  border-color: var(--rb-success);
+  background: var(--rb-success);
+}
+
+.rb-status-btn--success { border-color: var(--rb-success); color: var(--rb-success); }
+.rb-status-btn--error { border-color: #c53030; color: #c53030; }
+
+.rb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--rb-space-1) var(--rb-space-2);
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: var(--rb-radius);
+  border: 1px solid transparent;
+  background: var(--rb-accent);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 150ms ease-in-out;
+}
+
+.rb-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.rb-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--rb-space-1) var(--rb-space-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--rb-radius);
+  border: 1px solid var(--rb-accent);
+  background: transparent;
+  color: var(--rb-accent);
+  cursor: pointer;
+  transition: background 150ms ease-in-out;
+}
+
+.rb-btn-secondary:hover {
+  background: rgba(139, 0, 0, 0.04);
+}
+
+.rb-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: var(--rb-space-1) var(--rb-space-2);
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--rb-text);
+  background: var(--rb-bg);
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius);
+  resize: vertical;
+}
+
+.rb-textarea:focus {
+  outline: none;
+  border-color: var(--rb-accent);
+}
+
+.rb-input {
+  width: 100%;
+  padding: var(--rb-space-1) var(--rb-space-2);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--rb-text);
+  background: var(--rb-bg);
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius);
+}
+
+.rb-input:focus {
+  outline: none;
+  border-color: var(--rb-accent);
+}
+
+.rb-card {
+  padding: var(--rb-space-3);
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius);
+  background: var(--rb-bg);
+}
+
+.rb-step-status {
+  display: flex;
+  align-items: center;
+  gap: var(--rb-space-1);
+  font-size: 0.875rem;
+}
+
+.rb-step-status--complete {
+  color: var(--rb-success);
+}
+
+.rb-step-status--pending {
+  color: var(--rb-muted);
+}

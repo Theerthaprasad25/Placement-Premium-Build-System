@@ -35,7 +35,8 @@
 /* Primary */
 .kodnest-btn--primary {
   background: var(--button-primary-bg);
-  color: var(--button-primary-text);
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Secondary */

@@ -158,3 +158,20 @@
   border-color: var(--color-success);
   background: var(--color-success);
 }
+
+/* ─── RESPONSIVE (mobile) ─── */
+@media (max-width: 768px) {
+  .kodnest-main {
+    flex-direction: column;
+  }
+
+  .kodnest-workspace,
+  .kodnest-panel {
+    width: 100%;
+  }
+
+  .kodnest-panel {
+    border-left: none;
+    border-top: var(--card-border);
+  }
+}

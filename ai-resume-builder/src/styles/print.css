@@ -1,0 +1,70 @@
+/**
+ * Print styling — white background, no UI, clean layout
+ */
+
+@media print {
+  .kodnest-topbar,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  .kodnest-page,
+  main {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-resume-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    margin: 0.5in !important;
+  }
+
+  .print-resume-container * {
+    color: inherit !important;
+    background: transparent !important;
+  }
+
+  /* Preserve Modern sidebar accent background for PDF export */
+  .print-resume-container .resume-sidebar {
+    background: var(--resume-accent, hsl(168, 60%, 40%)) !important;
+  }
+  .print-resume-container .resume-sidebar * {
+    background: transparent !important;
+    color: #fff !important;
+  }
+
+  .print-resume-container a {
+    color: #111 !important;
+  }
+
+  .resume-section,
+  .resume-project-item,
+  .resume-experience-item {
+    page-break-inside: avoid;
+  }
+
+  .print-resume-container h1,
+  .print-resume-container h2 {
+    page-break-after: avoid;
+  }
+
+  .print-resume-container p,
+  .print-resume-container div {
+    orphans: 2;
+    widows: 2;
+  }
+
+  .print-resume-container {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}

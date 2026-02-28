@@ -1,0 +1,125 @@
+/**
+ * Resume Builder — Design System + Templates + Print
+ */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap');
+
+@import '../../../design-system/variables.css';
+@import '../../../design-system/reset.css';
+@import '../../../design-system/layout.css';
+@import '../../../design-system/components.css';
+@import '../../../design-system/states.css';
+
+/* Resume template layouts */
+.resume-preview[data-template="classic"] {
+  --resume-header-size: 1.75rem;
+  --resume-section-size: 1.125rem;
+  --resume-section-transform: uppercase;
+  --resume-section-spacing: 0.08em;
+  --resume-section-margin: var(--space-2);
+  --resume-border: 1px solid var(--resume-accent, #111);
+  --resume-muted: rgba(17,17,17,0.6);
+}
+
+.resume-preview[data-template="modern"] {
+  --resume-header-size: 1.5rem;
+  --resume-section-size: 1rem;
+  --resume-section-transform: none;
+  --resume-section-spacing: 0;
+  --resume-section-margin: var(--space-2);
+  --resume-border: 1px solid rgba(17,17,17,0.2);
+  --resume-muted: rgba(17,17,17,0.55);
+}
+
+.resume-preview[data-template="minimal"] {
+  --resume-header-size: 1.5rem;
+  --resume-section-size: 0.875rem;
+  --resume-section-transform: none;
+  --resume-section-spacing: 0.05em;
+  --resume-section-margin: var(--space-3);
+  --resume-border: none;
+  --resume-muted: rgba(17,17,17,0.5);
+}
+
+.resume-preview[data-template="minimal"] .resume-section {
+  margin-bottom: var(--space-4);
+}
+
+/* Print styling — preserve template colors and format */
+@media print {
+  .kodnest-topbar,
+  .no-print {
+    display: none !important;
+  }
+
+  body, .kodnest-page, main {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Force browsers to print background colors */
+  .print-resume-container,
+  .print-resume-container * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-resume-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    margin: 0.5in !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Preserve sidebar background and text (Modern template) */
+  .print-resume-container .resume-sidebar {
+    background: var(--resume-accent, hsl(168, 60%, 40%)) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .print-resume-container .resume-sidebar * {
+    background: transparent !important;
+    color: #fff !important;
+  }
+
+  /* Preserve accent color on section headers (Classic, Minimal) */
+  .print-resume-container .resume-section h1,
+  .print-resume-container .resume-section h2,
+  .print-resume-container header h1,
+  .print-resume-container h2 {
+    color: var(--resume-accent, #111) !important;
+  }
+
+  /* Preserve project card styling */
+  .print-resume-container .resume-project-item {
+    border: 1px solid rgba(17, 17, 17, 0.12) !important;
+  }
+
+  .print-resume-container a {
+    color: #111 !important;
+  }
+
+  .resume-section,
+  .resume-project-item,
+  .resume-experience-item {
+    page-break-inside: avoid;
+  }
+
+  .print-resume-container h1,
+  .print-resume-container h2 {
+    page-break-after: avoid;
+  }
+
+  .print-resume-container p,
+  .print-resume-container div {
+    orphans: 2;
+    widows: 2;
+  }
+}

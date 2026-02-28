@@ -8,7 +8,7 @@ import {
   TEST_ITEMS,
   getTestsPassedCount,
 } from '@/lib/testChecklistStorage'
-import { CheckSquare, Square, RotateCcw } from 'lucide-react'
+import { CheckSquare, Square, RotateCcw, ArrowLeft } from 'lucide-react'
 
 export default function TestChecklist() {
   const [state, setState] = useState(getTestChecklist())
@@ -35,6 +35,13 @@ export default function TestChecklist() {
   return (
     <div className="min-h-screen bg-gray-50 p-6">
     <div className="max-w-2xl mx-auto space-y-6">
+      <Link
+        to="/dashboard"
+        className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-gray-900 mb-4"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Back to Placement Prep
+      </Link>
       <div>
         <h2 className="text-2xl font-bold text-gray-900 mb-1">Test Checklist</h2>
         <p className="text-gray-600">Verify all tests pass before shipping.</p>

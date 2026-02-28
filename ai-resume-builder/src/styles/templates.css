@@ -1,0 +1,38 @@
+/**
+ * Resume template layouts — Classic, Modern, Minimal
+ * Uses --resume-accent for headings, borders, sidebar
+ */
+
+.resume-preview[data-template="classic"] {
+  --resume-header-size: 1.75rem;
+  --resume-section-size: 1.125rem;
+  --resume-section-transform: uppercase;
+  --resume-section-spacing: 0.08em;
+  --resume-section-margin: var(--space-2);
+  --resume-border: 1px solid var(--resume-accent, #111);
+  --resume-muted: rgba(17,17,17,0.6);
+}
+
+.resume-preview[data-template="modern"] {
+  --resume-header-size: 1.5rem;
+  --resume-section-size: 1rem;
+  --resume-section-transform: none;
+  --resume-section-spacing: 0;
+  --resume-section-margin: var(--space-2);
+  --resume-border: 1px solid rgba(17,17,17,0.2);
+  --resume-muted: rgba(17,17,17,0.55);
+}
+
+.resume-preview[data-template="minimal"] {
+  --resume-header-size: 1.5rem;
+  --resume-section-size: 0.875rem;
+  --resume-section-transform: none;
+  --resume-section-spacing: 0.05em;
+  --resume-section-margin: var(--space-3);
+  --resume-border: none;
+  --resume-muted: rgba(17,17,17,0.5);
+}
+
+.resume-preview[data-template="minimal"] .resume-section {
+  margin-bottom: var(--space-4);
+}
