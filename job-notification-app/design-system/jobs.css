@@ -1,0 +1,774 @@
+/**
+ * Job Notification Tracker — Job cards, filter bar, modal
+ * Follows design system: off-white, deep red accent, calm whitespace
+ */
+
+/* -------------------------------------------------------------------------
+   DASHBOARD
+   ------------------------------------------------------------------------- */
+.ds-dashboard {
+  padding: var(--space-4) var(--space-3);
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+}
+
+.ds-dashboard__headline {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.ds-dashboard__banner {
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  background: var(--color-warning-bg);
+  border: var(--border-width) solid var(--color-warning);
+  border-radius: var(--radius);
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.ds-dashboard__banner-link {
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.ds-dashboard__banner-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.ds-dashboard__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ds-dashboard__toggle input {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* -------------------------------------------------------------------------
+   FILTER BAR
+   ------------------------------------------------------------------------- */
+.ds-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: var(--border);
+}
+
+.ds-filter-bar__input {
+  flex: 1 1 200px;
+  min-width: 180px;
+}
+
+.ds-filter-bar__select {
+  flex: 0 1 auto;
+  min-width: 120px;
+}
+
+/* -------------------------------------------------------------------------
+   JOB CARDS GRID
+   ------------------------------------------------------------------------- */
+.ds-dashboard__grid,
+.ds-saved-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-3);
+}
+
+.ds-dashboard__no-results {
+  grid-column: 1 / -1;
+  padding: var(--space-5);
+  text-align: center;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.ds-dashboard__no-results-text {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* -------------------------------------------------------------------------
+   JOB CARD
+   ------------------------------------------------------------------------- */
+.ds-job-card {
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  transition: border-color var(--transition-fast);
+}
+
+.ds-job-card:hover {
+  border-color: var(--color-text-muted);
+}
+
+.ds-job-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.ds-job-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ds-match-badge {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: var(--space-1) var(--space-1);
+  border-radius: var(--radius);
+  border: var(--border-width) solid transparent;
+}
+
+.ds-match-badge--high {
+  color: var(--color-success);
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.ds-match-badge--medium {
+  color: var(--color-warning);
+  border-color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.ds-match-badge--neutral {
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  background: var(--color-bg);
+}
+
+.ds-match-badge--low {
+  color: #9E9E9E;
+  border-color: #E5E5E5;
+  background: #F5F5F5;
+}
+
+.ds-job-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+  line-height: var(--leading-tight);
+}
+
+.ds-job-card__badge {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  padding: var(--space-1) var(--space-1);
+  border-radius: var(--radius);
+  border: var(--border);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+}
+
+.ds-job-card__badge--linkedin {
+  border-color: #0A66C2;
+  color: #0A66C2;
+  background: #E8F4FC;
+}
+
+.ds-job-card__badge--naukri {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: #F8E8E8;
+}
+
+.ds-job-card__badge--indeed {
+  border-color: #2164F3;
+  color: #2164F3;
+  background: #E8EEFC;
+}
+
+.ds-job-card__company {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-job-card__meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-job-card__salary {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-job-card__posted {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.ds-job-card__status {
+  margin: 0 0 var(--space-2) 0;
+}
+
+.ds-job-card__status-label {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.ds-job-card__status-select {
+  width: 100%;
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid;
+  border-radius: var(--radius);
+}
+
+.ds-status-badge {
+  font-weight: 500;
+}
+
+.ds-digest__update-item .ds-status-badge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  border: var(--border-width) solid;
+  font-size: var(--text-xs);
+}
+
+.ds-status-badge--neutral {
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  background: var(--color-bg);
+}
+
+.ds-status-badge--applied {
+  color: #1a5fb4;
+  border-color: #1a5fb4;
+  background: #E8F4FC;
+}
+
+.ds-status-badge--rejected {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background: #F8E8E8;
+}
+
+.ds-status-badge--selected {
+  color: var(--color-success);
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.ds-job-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--border);
+}
+
+.ds-job-card__actions .ds-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ds-job-card__save--saved {
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+/* -------------------------------------------------------------------------
+   SAVED PAGE
+   ------------------------------------------------------------------------- */
+.ds-saved-page {
+  padding: var(--space-4) var(--space-3);
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+}
+
+.ds-saved-page__headline {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-4) 0;
+}
+
+/* -------------------------------------------------------------------------
+   MODAL
+   ------------------------------------------------------------------------- */
+.ds-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  z-index: 1000;
+  transition: opacity var(--transition-base);
+}
+
+.ds-modal-overlay[hidden] {
+  display: none;
+}
+
+.ds-modal-overlay:not(.ds-modal-overlay--open) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ds-modal-overlay--open {
+  opacity: 1;
+}
+
+.ds-modal {
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+
+.ds-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.ds-modal__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ds-modal__close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.ds-modal__close:hover {
+  color: var(--color-text);
+}
+
+.ds-modal__company {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-modal__meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.ds-modal__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.ds-modal__skill {
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-bg);
+  border: var(--border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+}
+
+.ds-modal__body {
+  margin-bottom: var(--space-3);
+}
+
+.ds-modal__description {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ds-modal__footer .ds-btn {
+  min-width: 120px;
+}
+
+/* -------------------------------------------------------------------------
+   TOAST — Non-blocking notification
+   ------------------------------------------------------------------------- */
+.ds-toast {
+  position: fixed;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 1100;
+  opacity: 0;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.ds-toast--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* -------------------------------------------------------------------------
+   DIGEST PAGE — Email-style layout
+   ------------------------------------------------------------------------- */
+.ds-digest {
+  padding: var(--space-4) var(--space-3);
+  display: flex;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.ds-digest__block {
+  max-width: var(--measure);
+  padding: var(--space-5);
+  text-align: center;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.ds-digest__block-text {
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.ds-digest__wrapper {
+  width: 100%;
+  max-width: var(--measure);
+}
+
+.ds-digest__note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.ds-digest__generate {
+  margin-bottom: var(--space-4);
+}
+
+.ds-digest__card {
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  max-width: 720px;
+}
+
+.ds-digest__header {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border);
+}
+
+.ds-digest__headline {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-digest__subtext {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.ds-digest__list {
+  margin-bottom: var(--space-4);
+}
+
+.ds-digest__item {
+  padding: var(--space-3) 0;
+  border-bottom: var(--border);
+}
+
+.ds-digest__item:last-child {
+  border-bottom: none;
+}
+
+.ds-digest__item-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-digest__item-company {
+  font-size: var(--text-base);
+  color: var(--color-text);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-digest__item-meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-digest__item-score {
+  margin: 0 0 var(--space-2) 0;
+}
+
+.ds-digest__apply {
+  text-decoration: none;
+}
+
+.ds-digest__footer {
+  padding-top: var(--space-3);
+  border-top: var(--border);
+}
+
+.ds-digest__footer-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.ds-digest__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ds-digest__empty {
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.ds-digest__empty-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-digest__empty-text {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* -------------------------------------------------------------------------
+   DIGEST — Recent Status Updates
+   ------------------------------------------------------------------------- */
+.ds-digest__updates {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border);
+}
+
+.ds-digest__updates-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.ds-digest__update-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: var(--border);
+  font-size: var(--text-sm);
+}
+
+.ds-digest__update-item:last-child {
+  border-bottom: none;
+}
+
+.ds-digest__update-title {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.ds-digest__update-company {
+  color: var(--color-text-muted);
+}
+
+.ds-digest__update-date {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* -------------------------------------------------------------------------
+   TEST CHECKLIST PAGE
+   ------------------------------------------------------------------------- */
+.ds-test-page {
+  padding: var(--space-4) var(--space-3);
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+.ds-test__headline {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.ds-test__summary {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.ds-test__warning {
+  font-size: var(--text-sm);
+  color: var(--color-warning);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.ds-test__list {
+  margin-bottom: var(--space-4);
+}
+
+.ds-test-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: var(--border);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ds-test-item:last-child {
+  border-bottom: none;
+}
+
+.ds-test-item__checkbox {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+
+.ds-test-item__label {
+  flex: 1;
+}
+
+.ds-test-item__tooltip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: var(--border);
+  border-radius: 50%;
+  cursor: help;
+}
+
+.ds-test__reset {
+  margin-top: var(--space-2);
+}
+
+/* -------------------------------------------------------------------------
+   SHIP PAGE
+   ------------------------------------------------------------------------- */
+.ds-ship-page {
+  padding: var(--space-4) var(--space-3);
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+.ds-ship-page__headline {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.ds-ship-page__locked {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.ds-ship-page__unlocked {
+  font-size: var(--text-lg);
+  color: var(--color-success);
+  margin: 0;
+}
+
+.ds-proof-page__links {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.ds-proof-page__links a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.ds-proof-page__links a:hover {
+  text-decoration: underline;
+}
